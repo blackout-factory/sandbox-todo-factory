@@ -1,0 +1,13 @@
+name: todo
+start: development
+max_transitions: 5
+steps:
+  - id: development
+    skill: develop
+    next: live
+    max_attempts: 3
+    post:
+      evaluators: [tests, code-review]
+      policy: delivery
+  - id: live
+    terminal: true
