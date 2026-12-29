@@ -1,0 +1,18 @@
+workers: 1
+listen: 127.0.0.1:8081
+lifecycle: todo
+skills:
+  develop:
+    command: [python3, scripts/extension.py, develop]
+    timeout_seconds: 1800
+evaluators:
+  tests:
+    command: [python3, scripts/extension.py, tests]
+    timeout_seconds: 120
+  code-review:
+    command: [python3, scripts/extension.py, review]
+    timeout_seconds: 600
+policies:
+  delivery:
+    command: [python3, scripts/extension.py, policy]
+    timeout_seconds: 30
